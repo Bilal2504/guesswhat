@@ -14,9 +14,11 @@ class CardGame
    * Relation d'ordre sur les couleurs
    */
    const ORDER_COLORS=['trefle'=> 1, 'carreau'=>2, 'coeur'=>3, 'pique'=>4 ];
+   const ORDER_NAME=['2'=>1,'3'=>2,'4'=>3,'5'=>4,'6'=>5,'7'=>6,'8'=>7,'9'=>8,'10'=>9,'valet'=>10,'dame'=>11,'roi'=>12,'as'=>13];
 
 
-  /**
+
+    /**
    * @var $cards array of Cards
    */
   private $cards;
@@ -35,10 +37,13 @@ class CardGame
    */
   public function shuffle()
   {
-    // TODO (voir les fonctions sur les tableaux)
+      // TODO (voir les fonctions sur les tableaux)
+      $newCards = shuffle($this->cards);
+      return $this->cards;
   }
 
   // TODO ajouter une méthode reOrder qui remet le paquet en ordre
+
 
   /** définir une relation d'ordre entre instance de Card.
    * à valeur égale (name) c'est l'ordre de la couleur qui prime
@@ -71,6 +76,8 @@ class CardGame
         return 0;
     }
 
+
+
     return ($c1Name > $c2Name) ? +1 : -1;
   }
 
@@ -81,8 +88,16 @@ class CardGame
    */
   public static function factory32Cards() : array {
      // TODO création d'un jeu de 32 cartes
-    $cards = [new Card('As', 'Trefle'), new Card('7', 'Trefle')];
-    return $cards;
+      $cards = array();
+      foreach (self::ORDER_COLORS as $color) {
+          foreach (self::ORDER_NAME as $name) {
+              if($name >= 6){
+                  $card = new Card($name,$color) ;
+                  $cards[]=$card;
+              }
+          }
+      }
+      return $cards;
   }
 
   // TODO manque PHPDoc avec pré-condition sur les valeurs acceptables de $index

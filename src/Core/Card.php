@@ -50,5 +50,11 @@ class Card
     return $this->color;
   }
 
+  public function __toString()
+  {
+      // TODO: Implement __toString() method.
+      return $this -> getName();
+      return $this -> getColor();
+  }
 
 }

@@ -36,19 +36,30 @@ class CardTest extends TestCase
   public function testCompareSameNameNoSameColor()
   {
     // TODO
-    $this->fail("not implemented !");
+      $card1 = new Card('As', 'Trefle');
+      $card2 = new Card('As', 'Pique');
+      $this->assertEquals(1, CardGame::compare($card2,$card1));
+      $this->assertEquals(-1, CardGame::compare($card1,$card2));
+
+
   }
 
   public function testCompareNoSameNameSameColor()
   {
     // TODO
-    $this->fail("not implemented !");
+      $card1 = new Card('7', 'Carreau');
+      $card2 = new Card('As', 'Carreau');
+      $this->assertEquals(1, CardGame::compare($card2,$card1));
   }
 
   public function testCompareNoSameNameNoSameColor()
   {
     // TODO
-    $this->fail("not implemented !");
+      $card1 = new Card('7', 'Pique');
+      $card2 = new Card('2', 'Carreau');
+      $this->assertEquals(1, CardGame::compare($card2,$card1));
+
+
   }
 
   public function testToString()
